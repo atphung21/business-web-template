@@ -3,8 +3,8 @@ import { business as businessProfile } from "./siteContent";
 export const SITE_ORIGIN = "https://www.atpconsultingservices.com";
 export const SITE_NAME = "ATP Consulting Services";
 export const SITE_LEGAL = "ATP Consulting Services, LLC.";
-export const SITE_PHONE = "(657) 330-1466";
-export const SITE_TEL = "+16573301466";
+export const SITE_PHONE = "(714) 589-8280";
+export const SITE_TEL = "+17145898280";
 export const SITE_EMAIL = "info@atpconsultingservices.com";
 export const SITE_LOGO = `${SITE_ORIGIN}/og-image.png`;
 export const SITE_IMAGE = `${SITE_ORIGIN}/og-image.png`;
@@ -12,7 +12,7 @@ export const SITE_IMAGE = `${SITE_ORIGIN}/og-image.png`;
 export const SEO_TITLE =
   "ATP Consulting Services | Small Business Websites, SEO & Digital Marketing Nationwide";
 export const SEO_DESCRIPTION =
-  "ATP Consulting Services builds websites, SEO, and digital marketing for small businesses across the United States. Based in Orange County, CA — remote projects nationwide. Free consultation. Call (657) 330-1466.";
+  "ATP Consulting Services builds websites, SEO, and digital marketing for small businesses across the United States. Based in Orange County, CA — remote projects nationwide. Free consultation. Call (714) 589-8280.";
 
 export const PAGE_SEO = {
   home: {
@@ -22,12 +22,12 @@ export const PAGE_SEO = {
   contact: {
     title: `Contact ATP Consulting Services | Request a Conversation`,
     description:
-      "Start a conversation with ATP Consulting Services. Tell us about your website, SEO, or marketing goals. Orange County, CA and nationwide. Call (657) 330-1466 or email info@atpconsultingservices.com.",
+      "Start a conversation with ATP Consulting Services. Tell us about your website, SEO, or marketing goals. Orange County, CA and nationwide. Call (714) 589-8280 or email info@atpconsultingservices.com.",
   },
   services: {
     title: `Small Business Website, SEO & Marketing Services | ATP Consulting Services`,
     description:
-      "Website design, SEO, local search, and digital marketing for small businesses. ATP Consulting Services is based in Irvine, CA and works nationwide. Call (657) 330-1466.",
+      "Website design, SEO, local search, and digital marketing for small businesses. ATP Consulting Services is based in Irvine, CA and works nationwide. Call (714) 589-8280.",
   },
   packages: {
     title: `Website Packages for Small Business | ATP Consulting Services`,
@@ -37,7 +37,7 @@ export const PAGE_SEO = {
   about: {
     title: `About ATP Consulting Services | Orange County & Nationwide`,
     description:
-      "ATP Consulting Services is a software engineer-led consultancy in Orange County, CA. We build websites, SEO, and digital marketing for small businesses nationwide. Call (657) 330-1466.",
+      "ATP Consulting Services is a software engineer-led consultancy in Orange County, CA. We build websites, SEO, and digital marketing for small businesses nationwide. Call (714) 589-8280.",
   },
   clients: {
     title: `Clients & Industries We Work With | ATP Consulting Services`,
@@ -47,7 +47,7 @@ export const PAGE_SEO = {
   faq: {
     title: `Frequently Asked Questions | ATP Consulting Services`,
     description:
-      "Answers about small business website cost, project timelines, Orange County and nationwide service, SEO, Google Business Profile, and how to contact ATP Consulting Services. Call (657) 330-1466.",
+      "Answers about small business website cost, project timelines, Orange County and nationwide service, SEO, Google Business Profile, and how to contact ATP Consulting Services. Call (714) 589-8280.",
   },
   blog: {
     title: `Small Business Website & SEO Blog | ATP Consulting Services`,
@@ -314,7 +314,8 @@ export function blogPostJsonLd(post) {
         author: {
           "@type": "Person",
           name: post.author?.name || "Andy Trinh Phung",
-          jobTitle: post.author?.jobTitle || "Lead Full-Stack Software Engineer",
+          jobTitle:
+            post.author?.jobTitle || "Lead Full-Stack Software Engineer",
           worksFor: { "@id": businessId },
           address: {
             "@type": "PostalAddress",
@@ -372,7 +373,8 @@ export function applyPageSeo({
   const canonical = document.querySelector('link[rel="canonical"]');
   if (canonical) canonical.setAttribute("href", url);
   const ogTypeMeta = document.querySelector('meta[property="og:type"]');
-  if (ogTypeMeta) ogTypeMeta.setAttribute("content", ogType || "business.business");
+  if (ogTypeMeta)
+    ogTypeMeta.setAttribute("content", ogType || "business.business");
   const ogUrl = document.querySelector('meta[property="og:url"]');
   if (ogUrl) ogUrl.setAttribute("content", url);
   const ogTitle = document.querySelector('meta[property="og:title"]');

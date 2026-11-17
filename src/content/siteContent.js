@@ -8,7 +8,7 @@ export const business = {
   shortName: "ATP Consulting",
   tagline:
     "Websites, SEO, and digital marketing for small businesses nationwide",
-  phone: "(657) 330-1466",
+  phone: "(714) 589-8280",
   email: "info@atpconsultingservices.com",
   linkedin: "https://www.linkedin.com/company/atp-consulting-services",
   serviceArea:
@@ -347,7 +347,7 @@ export const faq = [
     category: "Getting in Touch",
     question: "How do I get in touch?",
     answer:
-      "Open the Contact page to send a message, use Request a Free Consultation on any page, call (657) 330-1466, or email info@atpconsultingservices.com.",
+      "Open the Contact page to send a message, use Request a Free Consultation on any page, call (714) 589-8280, or email info@atpconsultingservices.com.",
   },
 ];
 
