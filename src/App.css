@@ -3849,6 +3849,16 @@ header.site-header {
 }
 
 /* Blog */
+.not-found-page {
+  display: flex;
+  flex-direction: column;
+  background: #0b1624;
+}
+
+.not-found-page .blog-offer__hero {
+  flex: 1;
+}
+
 .blog-offer__hero {
   background:
     radial-gradient(ellipse 70% 80% at 0% 0%, rgba(196, 163, 90, 0.16), transparent 55%),

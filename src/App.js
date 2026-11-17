@@ -11,6 +11,7 @@ import BlogPage from "./pages/BlogPage";
 import BlogPostPage from "./pages/BlogPostPage";
 import WorkPage from "./pages/WorkPage";
 import BlackjackPage from "./pages/BlackjackPage";
+import NotFoundPage from "./pages/NotFoundPage";
 
 const App = () => (
   <BrowserRouter>
@@ -27,6 +28,7 @@ const App = () => (
       <Route path="/work" element={<WorkPage />} />
       <Route path="/work/:slug" element={<WorkPage />} />
       <Route path="/blackjack" element={<BlackjackPage />} />
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   </BrowserRouter>
 );
