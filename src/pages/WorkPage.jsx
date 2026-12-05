@@ -1,66 +1,27 @@
 import React, { useEffect, useRef } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import "../App.css";
 import "../components/contact/contact.css";
 import ContactModal from "../components/contact/ContactModal";
 import { Nav } from "../components/nav/Nav";
+import { SiteFooter } from "../components/footer/SiteFooter";
 import { PageBackLink } from "../components/nav/PageBackLink";
 import { business } from "../content/siteContent";
 import { workProjects } from "../content/workProjects";
-import { applyPageSeo, businessJsonLd, SITE_NAME } from "../content/seo";
+import { applyPageSeo, businessJsonLd, getDocumentSeo } from "../content/seo";
 
-const Footer = () => (
-  <footer className="site-footer">
-    <div className="site-footer__inner">
-      <p>
-        &copy; {new Date().getFullYear()} {business.name}. All rights reserved.
-        {" · "}
-        <Link to="/">Home</Link>
-        {" · "}
-        <Link to="/services">Services</Link>
-        {" · "}
-        <Link to="/clients">Clients</Link>
-        {" · "}
-        <Link to="/work">Work</Link>
-        {" · "}
-        <Link to="/blog">Blog</Link>
-        {" · "}
-        <Link to="/contact">Contact</Link>
-      </p>
-    </div>
-  </footer>
-);
 
 const WorkPage = () => {
   const { slug } = useParams();
+  const { pathname } = useLocation();
   const consultRef = useRef(null);
   const project = slug ? workProjects.find((item) => item.slug === slug) : null;
   const missing = Boolean(slug) && !project;
 
   useEffect(() => {
-    if (missing) {
-      applyPageSeo({
-        title: `Project not found | ${SITE_NAME}`,
-        description: "That project is not published on the ATP Consulting Services site.",
-        path: `/work/${slug}`,
-        robots: "noindex, follow",
-      });
-    } else if (project) {
-      applyPageSeo({
-        title: `${project.title} | ${SITE_NAME}`,
-        description: project.description,
-        path: `/work/${project.slug}`,
-      });
-    } else {
-      applyPageSeo({
-        title: `Client Work | ${SITE_NAME}`,
-        description:
-          "Client notes from the ATP Consulting Services homepage: I.T.O. Insurance Agency, Total Garage HTX, and Starstruck Nails & Spa.",
-        path: "/work",
-      });
-    }
+    applyPageSeo(getDocumentSeo(pathname));
     window.scrollTo(0, 0);
-  }, [missing, project, slug]);
+  }, [pathname]);
 
   const path = project ? `/work/${project.slug}` : "/work";
   const jsonLd = !missing
@@ -150,7 +111,7 @@ const WorkPage = () => {
           </div>
         </article>
       ) : null}
-      <Footer />
+      <SiteFooter variant="work" />
       <ContactModal ref={consultRef} />
       {jsonLd ? (
         <script

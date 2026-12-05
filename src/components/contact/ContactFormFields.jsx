@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { services, websitePackages, business } from "../../content/siteContent";
 
@@ -194,7 +195,8 @@ export const ContactFormFields = ({ formId = "contact-form", onSuccess }) => {
 
       <p className="contact-form__privacy">
         {business.consultationNote}. Your information is only used to respond to
-        your inquiry.
+        your inquiry. Read the <Link to="/privacy">Privacy Policy</Link> and{" "}
+        <Link to="/terms">Terms of Service</Link>.
       </p>
     </form>
   );

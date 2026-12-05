@@ -141,6 +141,13 @@
   text-align: center;
 }
 
+.contact-form__privacy a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
 .contact-form-status {
   text-align: center;
   padding: 1.5rem 0.5rem;
@@ -288,10 +295,23 @@
 }
 
 .contact-modal__intro {
-  margin: 0 0 1.25rem;
+  margin: 0 0 0.75rem;
   font-size: 1.02rem;
   color: rgba(255, 255, 255, 0.76);
   line-height: 1.7;
+}
+
+.contact-modal__legal {
+  margin: 0 0 1.25rem;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.contact-modal__legal a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
 }
 
 .contact-modal__benefits {

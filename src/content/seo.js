@@ -1,4 +1,7 @@
+import { blogPosts, BLOG_PAGE_SIZE } from "./blogPosts";
+import { legalPages } from "./legal";
 import { business as businessProfile } from "./siteContent";
+import { workProjects } from "./workProjects";
 
 export const SITE_ORIGIN = "https://www.atpconsultingservices.com";
 export const SITE_NAME = "ATP Consulting Services";
@@ -54,7 +57,154 @@ export const PAGE_SEO = {
     description:
       "Practical notes on small-business websites, local SEO, and getting found on Google. From ATP Consulting Services in Irvine, CA, working with shops and local services nationwide.",
   },
+  privacy: {
+    title: legalPages.privacy.title,
+    description: legalPages.privacy.description,
+  },
+  terms: {
+    title: legalPages.terms.title,
+    description: legalPages.terms.description,
+  },
 };
+
+const INDEX_ROBOTS = "index, follow, max-image-preview:large";
+
+export function normalizePath(pathname = "/") {
+  if (!pathname) return "/";
+  const withSlash = pathname.startsWith("/") ? pathname : `/${pathname}`;
+  if (withSlash.length > 1 && withSlash.endsWith("/")) return withSlash.slice(0, -1);
+  return withSlash;
+}
+
+function pageSeo(key, path) {
+  const seo = PAGE_SEO[key];
+  return {
+    title: seo.title,
+    description: seo.description,
+    path,
+    robots: INDEX_ROBOTS,
+    ogType: "business.business",
+    canonical: `${SITE_ORIGIN}${path === "/" ? "/" : path}`,
+  };
+}
+
+/**
+ * Document head for a URL. Prerender writes these into the static HTML.
+ * Client navigations call the same values through applyPageSeo.
+ */
+export function getDocumentSeo(pathname, search = "") {
+  const path = normalizePath(pathname);
+
+  if (path === "/") return pageSeo("home", "/");
+
+  if (path === "/blog") {
+    const params = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search);
+    const pageCount = Math.max(1, Math.ceil(blogPosts.length / BLOG_PAGE_SIZE));
+    const requested = Number.parseInt(params.get("page") || "1", 10);
+    const page =
+      Number.isFinite(requested) && requested > 0 ? Math.min(requested, pageCount) : 1;
+    if (page > 1) {
+      const paged = `/blog?page=${page}`;
+      return {
+        title: `Small Business Website & SEO Blog, page ${page} | ${SITE_NAME}`,
+        description: `Page ${page} of practical notes on small-business websites, local SEO, and Google listings. From ATP Consulting Services in Irvine, CA.`,
+        path: paged,
+        robots: INDEX_ROBOTS,
+        ogType: "business.business",
+        canonical: `${SITE_ORIGIN}${paged}`,
+      };
+    }
+    return pageSeo("blog", "/blog");
+  }
+
+  if (path.startsWith("/blog/")) {
+    const slug = path.slice("/blog/".length);
+    const post = slug && !slug.includes("/") ? blogPosts.find((item) => item.slug === slug) : null;
+    if (!post) {
+      return {
+        title: `Article not found | ${SITE_NAME}`,
+        description: "That article is not published on the ATP Consulting Services blog.",
+        path,
+        robots: "noindex, follow",
+        ogType: "business.business",
+        canonical: `${SITE_ORIGIN}${path}`,
+      };
+    }
+    const published = articleTimestamp(post.date);
+    const modified = articleTimestamp(post.updated || post.date);
+    return {
+      title: `${post.seoTitle || post.title} | ${SITE_NAME}`,
+      description: post.description,
+      path: `/blog/${post.slug}`,
+      robots: INDEX_ROBOTS,
+      ogType: "article",
+      published,
+      modified,
+      canonical: `${SITE_ORIGIN}/blog/${post.slug}`,
+    };
+  }
+
+  if (path === "/work") {
+    return {
+      title: `Client Work | ${SITE_NAME}`,
+      description:
+        "Client notes from the ATP Consulting Services homepage: I.T.O. Insurance Agency, Total Garage HTX, and Starstruck Nails & Spa.",
+      path: "/work",
+      robots: INDEX_ROBOTS,
+      ogType: "business.business",
+      canonical: `${SITE_ORIGIN}/work`,
+    };
+  }
+
+  if (path.startsWith("/work/")) {
+    const slug = path.slice("/work/".length);
+    const project = slug && !slug.includes("/") ? workProjects.find((item) => item.slug === slug) : null;
+    if (!project) {
+      return {
+        title: `Project not found | ${SITE_NAME}`,
+        description: "That project is not published on the ATP Consulting Services site.",
+        path,
+        robots: "noindex, follow",
+        ogType: "business.business",
+        canonical: `${SITE_ORIGIN}${path}`,
+      };
+    }
+    return {
+      title: `${project.title} | ${SITE_NAME}`,
+      description: project.description,
+      path: `/work/${project.slug}`,
+      robots: INDEX_ROBOTS,
+      ogType: "business.business",
+      canonical: `${SITE_ORIGIN}/work/${project.slug}`,
+    };
+  }
+
+  if (path === "/blackjack") {
+    return {
+      title: "Blackjack Demo | ATP Consulting Services",
+      description: "Interactive blackjack demo by ATP Consulting Services.",
+      path,
+      robots: "noindex, nofollow",
+      ogType: "website",
+      canonical: null,
+    };
+  }
+
+  const segment = path.slice(1);
+  if (segment && !segment.includes("/") && PAGE_SEO[segment]) {
+    return pageSeo(segment, path);
+  }
+
+  return {
+    title: `Page not found | ${SITE_NAME}`,
+    description:
+      "That page is not on the ATP Consulting Services site. Visit the homepage, services, or contact page.",
+    path,
+    robots: "noindex, follow",
+    ogType: "business.business",
+    canonical: null,
+  };
+}
 
 export const SEO_KEYWORDS = [
   "small business website design",

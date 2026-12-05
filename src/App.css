@@ -4335,3 +4335,25 @@ header.site-header {
     transition: none;
   }
 }
+
+.legal-page .blog-offer__hero h1 {
+  max-width: 14em;
+}
+
+.legal-page__updated {
+  margin: -0.6rem 0 0;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+
+.legal-page__notice {
+  max-width: 48rem;
+  margin: 0 0 1.4rem;
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--color-accent);
+  background: rgba(196, 163, 90, 0.1);
+  color: var(--color-ink);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}

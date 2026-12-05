@@ -4,45 +4,15 @@ import "../App.css";
 import "../components/contact/contact.css";
 import ContactModal from "../components/contact/ContactModal";
 import { Nav } from "../components/nav/Nav";
+import { SiteFooter } from "../components/footer/SiteFooter";
 import { PageBackLink } from "../components/nav/PageBackLink";
-import { blogPosts, blogTopics, formatBlogDate } from "../content/blogPosts";
+import { blogPosts, blogTopics, BLOG_PAGE_SIZE, formatBlogDate } from "../content/blogPosts";
 import { business } from "../content/siteContent";
-import { applyPageSeo, blogIndexJsonLd, businessJsonLd, PAGE_SEO, SITE_NAME } from "../content/seo";
+import { applyPageSeo, blogIndexJsonLd, businessJsonLd, getDocumentSeo, PAGE_SEO } from "../content/seo";
 import { useRevealOnScroll } from "../hooks/useRevealOnScroll";
 
-const Footer = () => (
-  <footer className="site-footer">
-    <div className="site-footer__inner">
-      <p>
-        &copy; {new Date().getFullYear()} {business.name}. All rights reserved.
-        {" · "}
-        <Link to="/">Home</Link>
-        {" · "}
-        <Link to="/services">Services</Link>
-        {" · "}
-        <Link to="/clients">Clients</Link>
-        {" · "}
-        <Link to="/about">About</Link>
-        {" · "}
-        <Link to="/packages">Packages</Link>
-        {" · "}
-        <Link to="/blog">Blog</Link>
-        {" · "}
-        <Link to="/faq">FAQ</Link>
-        {" · "}
-        <Link to="/contact">Contact</Link>
-        {" · "}
-        <Link to="/blackjack">View a Custom Demo</Link>
-        {" · "}
-        <a href={business.linkedin} target="_blank" rel="noopener noreferrer">
-          LinkedIn
-        </a>
-      </p>
-    </div>
-  </footer>
-);
 
-const PAGE_SIZE = 10;
+const PAGE_SIZE = BLOG_PAGE_SIZE;
 
 const BlogPage = () => {
   const consultRef = useRef(null);
@@ -59,19 +29,8 @@ const BlogPage = () => {
   const openedAt = useRef(page);
 
   useEffect(() => {
-    const path = page > 1 ? `/blog?page=${page}` : "/blog";
-    applyPageSeo({
-      title:
-        page > 1
-          ? `Small Business Website & SEO Blog, page ${page} | ${SITE_NAME}`
-          : seo.title,
-      description:
-        page > 1
-          ? `Page ${page} of practical notes on small-business websites, local SEO, and Google listings. From ATP Consulting Services in Irvine, CA.`
-          : seo.description,
-      path,
-    });
-  }, [seo, page]);
+    applyPageSeo(getDocumentSeo("/blog", page > 1 ? `?page=${page}` : ""));
+  }, [page]);
 
   useEffect(() => {
     if (requested === page) return undefined;
@@ -266,7 +225,7 @@ const BlogPage = () => {
           </div>
         </div>
       </section>
-      <Footer />
+      <SiteFooter />
       <ContactModal ref={consultRef} />
       <script
         type="application/ld+json"
