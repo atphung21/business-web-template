@@ -4,42 +4,12 @@ import "../App.css";
 import "../components/contact/contact.css";
 import ContactModal from "../components/contact/ContactModal";
 import { Nav } from "../components/nav/Nav";
+import { SiteFooter } from "../components/footer/SiteFooter";
 import { PageBackLink } from "../components/nav/PageBackLink";
 import { business, clientIndustries, clientWork } from "../content/siteContent";
 import { applyPageSeo, businessJsonLd, PAGE_SEO, SITE_ORIGIN } from "../content/seo";
 import { useRevealOnScroll } from "../hooks/useRevealOnScroll";
 
-const Footer = () => (
-  <footer className="site-footer">
-    <div className="site-footer__inner">
-      <p>
-        &copy; {new Date().getFullYear()} {business.name}. All rights reserved.
-        {" · "}
-        <Link to="/">Home</Link>
-        {" · "}
-        <Link to="/services">Services</Link>
-        {" · "}
-        <Link to="/clients">Clients</Link>
-        {" · "}
-        <Link to="/about">About</Link>
-        {" · "}
-        <Link to="/packages">Packages</Link>
-        {" · "}
-        <Link to="/faq">FAQ</Link>
-        {" · "}
-        <Link to="/blog">Blog</Link>
-        {" · "}
-        <Link to="/contact">Contact</Link>
-        {" · "}
-        <Link to="/blackjack">View a Custom Demo</Link>
-        {" · "}
-        <a href={business.linkedin} target="_blank" rel="noopener noreferrer">
-          LinkedIn
-        </a>
-      </p>
-    </div>
-  </footer>
-);
 
 const CLIENT_NAV = [
   { id: "worked-with", label: "Businesses We Have Worked With" },
@@ -242,7 +212,7 @@ const ClientsPage = () => {
           </div>
         </div>
       </section>
-      <Footer />
+      <SiteFooter />
       <ContactModal ref={consultRef} />
       <script
         type="application/ld+json"

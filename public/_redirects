@@ -1,0 +1,15 @@
+# Slash-free URLs are canonical. Pages would otherwise 308 a directory
+# index to a trailing slash. These send /about/ back to /about.
+# /blackjack/ is the static demo and is not listed.
+/services/ /services 308
+/packages/ /packages 308
+/clients/ /clients 308
+/about/ /about 308
+/faq/ /faq 308
+/contact/ /contact 308
+/blog/ /blog 308
+/work/ /work 308
+/privacy/ /privacy 308
+/terms/ /terms 308
+/blog/:slug/ /blog/:slug 308
+/work/:slug/ /work/:slug 308

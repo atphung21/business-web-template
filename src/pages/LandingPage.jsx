@@ -5,6 +5,7 @@ import { LogoHero } from "../components/brand/LogoHero";
 import ContactModal from "../components/contact/ContactModal";
 import "../components/contact/contact.css";
 import { Nav } from "../components/nav/Nav";
+import { SiteFooter } from "../components/footer/SiteFooter";
 import { PackagesTeaserRail } from "../components/packageCard/PackagesTeaserRail";
 import { ServicesCarousel } from "../components/servicesCarousel/ServicesCarousel";
 import { TestimonialsCarousel } from "../components/testimonials/TestimonialsCarousel";
@@ -192,35 +193,6 @@ const TestimonialsSection = () => (
   </section>
 );
 
-const Footer = () => (
-  <footer className="site-footer">
-    <div className="site-footer__inner">
-      <p>
-        &copy; {new Date().getFullYear()} {business.name}. All rights reserved.
-        {" · "}
-        <Link to="/services">Services</Link>
-        {" · "}
-        <Link to="/clients">Clients</Link>
-        {" · "}
-        <Link to="/about">About</Link>
-        {" · "}
-        <Link to="/packages">Packages</Link>
-        {" · "}
-        <Link to="/faq">FAQ</Link>
-        {" · "}
-        <Link to="/blog">Blog</Link>
-        {" · "}
-        <Link to="/contact">Contact</Link>
-        {" · "}
-        <Link to="/blackjack">View a Custom Demo</Link>
-        {" · "}
-        <a href={business.linkedin} target="_blank" rel="noopener noreferrer">
-          LinkedIn
-        </a>
-      </p>
-    </div>
-  </footer>
-);
 
 const LandingPage = () => {
   const contactFormRef = useRef(null);
@@ -261,7 +233,7 @@ const LandingPage = () => {
       <PackagesSection />
       <TestimonialsSection />
       <CloseBand onConsultClick={openConsultation} />
-      <Footer />
+      <SiteFooter variant="home" />
       <ContactModal ref={contactFormRef} />
       <script
         type="application/ld+json"

@@ -1,45 +1,15 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import "../App.css";
 import "../components/contact/contact.css";
 import ContactModal from "../components/contact/ContactModal";
 import { Nav } from "../components/nav/Nav";
+import { SiteFooter } from "../components/footer/SiteFooter";
 import { PageBackLink } from "../components/nav/PageBackLink";
 import { blogPosts, formatBlogDate } from "../content/blogPosts";
 import { business } from "../content/siteContent";
-import { applyPageSeo, blogPostJsonLd, businessJsonLd, SITE_NAME } from "../content/seo";
+import { applyPageSeo, blogPostJsonLd, businessJsonLd, getDocumentSeo } from "../content/seo";
 
-const Footer = () => (
-  <footer className="site-footer">
-    <div className="site-footer__inner">
-      <p>
-        &copy; {new Date().getFullYear()} {business.name}. All rights reserved.
-        {" · "}
-        <Link to="/">Home</Link>
-        {" · "}
-        <Link to="/services">Services</Link>
-        {" · "}
-        <Link to="/clients">Clients</Link>
-        {" · "}
-        <Link to="/about">About</Link>
-        {" · "}
-        <Link to="/packages">Packages</Link>
-        {" · "}
-        <Link to="/blog">Blog</Link>
-        {" · "}
-        <Link to="/faq">FAQ</Link>
-        {" · "}
-        <Link to="/contact">Contact</Link>
-        {" · "}
-        <Link to="/blackjack">View a Custom Demo</Link>
-        {" · "}
-        <a href={business.linkedin} target="_blank" rel="noopener noreferrer">
-          LinkedIn
-        </a>
-      </p>
-    </div>
-  </footer>
-);
 
 const RichText = ({ value }) => {
   const parts = Array.isArray(value) ? value : [value];
@@ -57,6 +27,7 @@ const RichText = ({ value }) => {
 
 const BlogPostPage = () => {
   const { slug } = useParams();
+  const { pathname } = useLocation();
   const consultRef = useRef(null);
   const post = blogPosts.find((item) => item.slug === slug);
   const closeRef = useRef(null);
@@ -64,24 +35,9 @@ const BlogPostPage = () => {
   const [floatDismissed, setFloatDismissed] = useState(false);
 
   useEffect(() => {
-    if (!post) {
-      applyPageSeo({
-        title: `Article not found | ${SITE_NAME}`,
-        description: "That article is not published on the ATP Consulting Services blog.",
-        path: `/blog/${slug || ""}`,
-        robots: "noindex, follow",
-      });
-    } else {
-      applyPageSeo({
-        title: `${post.seoTitle || post.title} | ${SITE_NAME}`,
-        description: post.description,
-        path: `/blog/${post.slug}`,
-        ogType: "article",
-        published: post.date,
-      });
-    }
+    applyPageSeo(getDocumentSeo(pathname));
     window.scrollTo(0, 0);
-  }, [post, slug]);
+  }, [pathname]);
 
   useEffect(() => {
     if (!post || floatDismissed) return undefined;
@@ -122,7 +78,7 @@ const BlogPostPage = () => {
             </div>
           </div>
         </header>
-        <Footer />
+        <SiteFooter />
         <ContactModal ref={consultRef} />
       </div>
     );
@@ -248,7 +204,7 @@ const BlogPostPage = () => {
           </button>
         </div>
       ) : null}
-      <Footer />
+      <SiteFooter />
       <ContactModal ref={consultRef} />
       <script
         type="application/ld+json"

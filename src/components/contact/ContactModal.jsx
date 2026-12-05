@@ -1,4 +1,5 @@
 import React, { useState, forwardRef, useImperativeHandle, useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import { business } from "../../content/siteContent";
 import "./contact.css";
 
@@ -105,6 +106,11 @@ const ContactModal = forwardRef((props, ref) => {
           <p className="contact-modal__intro">
             Choose a 30-minute time. You&apos;ll get honest recommendations — no
             pressure, no obligation.
+          </p>
+          <p className="contact-modal__legal">
+            <Link to="/privacy">Privacy Policy</Link>
+            {" · "}
+            <Link to="/terms">Terms of Service</Link>
           </p>
           <ul className="contact-modal__benefits">
             <li>30-minute consultation on your calendar</li>

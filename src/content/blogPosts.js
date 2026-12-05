@@ -1,12 +1,12 @@
-import { archivePosts } from "./blogArchive";
-
 /**
- * Add a post to publish it on /blog and /blog/:slug.
+ * Handwritten posts published on /blog and /blog/:slug.
  * Each post needs a unique slug, a title, a short description, an ISO date,
  * and sections of paragraphs. Optional section headings are fine.
  *
- * After adding a post, add its URL to public/sitemap.xml.
+ * `npm run build` regenerates public/sitemap.xml from this list.
  */
+export const BLOG_PAGE_SIZE = 10;
+
 export const blogPosts = [
   {
     slug: "how-modern-web-infrastructure-drives-local-growth",
@@ -396,16 +396,28 @@ export const blogPosts = [
       },
     ],
   },
-  ...archivePosts,
 ];
 
+const MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+/** Stable across Node and browsers so prerendered HTML matches hydration. */
 export const formatBlogDate = (isoDate) => {
   const [year, month, day] = isoDate.split("-").map(Number);
-  return new Date(year, month - 1, day).toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  });
+  if (!year || !month || !day) return isoDate;
+  return `${MONTHS[month - 1]} ${day}, ${year}`;
 };
 
 export const blogTopics = [
