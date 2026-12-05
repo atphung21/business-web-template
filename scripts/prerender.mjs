@@ -93,7 +93,32 @@ function applyDocument(template, body, seo) {
 
 function outputFile(pathname) {
   if (pathname === "/") return path.join(buildDir, "index.html");
-  return path.join(buildDir, ...pathname.replace(/^\//, "").split("/"), "index.html");
+  // path.html, not path/index.html. Cloudflare Pages redirects a directory
+  // index to a trailing slash (/about/index.html → /about/), which fights
+  // the slash-free canonicals. Pages serves /about.html at /about.
+  // Workers drop-trailing-slash does the same.
+  return `${path.join(buildDir, ...pathname.replace(/^\//, "").split("/"))}.html`;
+}
+
+function trailingSlashRedirects(paths) {
+  const lines = [
+    "# Slash-free URLs are canonical. Pages would otherwise 308 a directory",
+    "# index to a trailing slash. These send /about/ back to /about.",
+    "# /blackjack/ is the static demo and is not listed.",
+  ];
+  const exact = [];
+  const dynamic = new Set();
+  for (const pathname of paths) {
+    if (pathname === "/") continue;
+    const parts = pathname.split("/").filter(Boolean);
+    if (parts.length === 1) exact.push(pathname);
+    else if (parts.length === 2) dynamic.add(`/${parts[0]}/:slug/ /${parts[0]}/:slug 308`);
+    else exact.push(pathname);
+  }
+  for (const pathname of exact) lines.push(`${pathname}/ ${pathname} 308`);
+  for (const rule of dynamic) lines.push(rule);
+  lines.push("");
+  return lines.join("\n");
 }
 
 function todayIso() {
@@ -235,6 +260,9 @@ async function main() {
   const xml = sitemapXml(sitemapEntries);
   fs.writeFileSync(path.join(buildDir, "sitemap.xml"), xml);
   fs.writeFileSync(path.join(root, "public", "sitemap.xml"), xml);
+  const redirects = trailingSlashRedirects(paths);
+  fs.writeFileSync(path.join(buildDir, "_redirects"), redirects);
+  fs.writeFileSync(path.join(root, "public", "_redirects"), redirects);
 
   const mainJs = fs
     .readdirSync(path.join(buildDir, "static", "js"))

@@ -3,9 +3,9 @@
   "compatibility_date": "2026-10-01",
   "assets": {
     "directory": "./build",
-    // Each real route is prerendered to /route/index.html. Drop trailing
-    // slashes so /about serves that file and matches the slash-free canonicals.
-    // Unknown paths serve /404.html with HTTP 404 instead of the homepage.
+    // Each real route is prerendered to /route.html (not /route/index.html).
+    // Drop trailing slashes so /about serves that file and matches the
+    // slash-free canonicals. Unknown paths serve /404.html with HTTP 404.
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page"
   }
