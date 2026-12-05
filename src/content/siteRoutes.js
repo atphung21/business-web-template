@@ -83,7 +83,12 @@ export const SITEMAP_PAGES = [
     path: "/blog",
     changefreq: "weekly",
     priority: "0.8",
-    sources: ["src/pages/BlogPage.jsx", "src/content/blogPosts.js", "src/components/footer/SiteFooter.jsx"],
+    sources: [
+      "src/pages/BlogPage.jsx",
+      "src/content/blogPosts.js",
+      "src/content/laterBlogPosts.js",
+      "src/components/footer/SiteFooter.jsx",
+    ],
   },
   {
     path: "/work",
