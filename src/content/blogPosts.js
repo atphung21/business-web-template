@@ -1,9 +1,13 @@
+import { laterBlogPosts } from "./laterBlogPosts";
+
 /**
  * Handwritten posts published on /blog and /blog/:slug.
  * Each post needs a unique slug, a title, a short description, an ISO date,
  * and sections of paragraphs. Optional section headings are fine.
  *
  * `npm run build` regenerates public/sitemap.xml from this list.
+ * Notes from November 2026 onward live in laterBlogPosts.js and are
+ * included in this array.
  */
 export const BLOG_PAGE_SIZE = 10;
 
@@ -396,6 +400,7 @@ export const blogPosts = [
       },
     ],
   },
+  ...laterBlogPosts,
 ];
 
 const MONTHS = [
